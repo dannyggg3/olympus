@@ -216,6 +216,8 @@ namespace Checker_Olimpus.Gods
                 athena.FindElement(By.XPath("/html/body/div[12]/div[1]/div[2]/div[3]/ul/li[" + producto + "]/div/a")).Click();
 
             }
+            
+
             if (tiempoElemento(By.XPath("//*[@id='sizeList']/div")))
             {
                 selectProduct();

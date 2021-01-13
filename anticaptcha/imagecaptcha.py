@@ -1,5 +1,5 @@
 import anticaptcha.antinetworking
-from anticaptcha.antinetworking import antinetworking
+from anticaptcha.antinetworking import antiNetworking
 
 
 from base64 import b64encode
