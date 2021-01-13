@@ -2,6 +2,7 @@ import selenium
 import random
 import string
 import time
+from faker import Faker
 from selenium import webdriver
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver import ActionChains
@@ -28,6 +29,15 @@ captche=""
 opt=""
 clave=""
 correo=""
+producto=""
+fake = Faker(['en-US', 'en_US', 'en_US', 'en-US'])
+first_name=print(fake.first_name())
+last_name=print(fake.last_name())
+city=print(fake.city())
+street_address=print(fake.street_address())
+state=print(fake.state())
+zipcode=print(fake.zipcode())
+phone_number=print(fake.phone_number())
 
 def click_xpath(driver,elemet):
     driver.find_element_by_xpath(elemet).click()
@@ -300,6 +310,7 @@ def selectproducto(driver):
 def load():
     #print("inicio")
     global clave
+    global producto
     options = webdriver.ChromeOptions()
     options.add_argument("--window-size=1920,1080")
     options.add_argument("--blink-settings=imagesEnabled=false")
