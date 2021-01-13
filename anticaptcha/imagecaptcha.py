@@ -1,14 +1,15 @@
 import anticaptcha.antinetworking
 from anticaptcha.antinetworking import antiNetworking
-
+import requests
 
 from base64 import b64encode
 
 class imagecaptcha(antiNetworking):
 
     def solve_and_return_solution(self, file_path, **kwargs):
-        img = open(file_path, 'rb')
-        img_str = b64encode(img.read()).decode('ascii')
+        #img = open(file_path, 'rb')
+        response = requests.get(file_path)
+        img_str = b64encode(response.content)
         task_data = {
             "type": "ImageToTextTask",
             "body": img_str,

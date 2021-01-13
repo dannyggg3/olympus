@@ -31,13 +31,13 @@ clave=""
 correo=""
 producto=""
 fake = Faker(['en-US', 'en_US', 'en_US', 'en-US'])
-first_name=print(fake.first_name())
-last_name=print(fake.last_name())
-city=print(fake.city())
-street_address=print(fake.street_address())
-state=print(fake.state())
-zipcode=print(fake.zipcode())
-phone_number=print(fake.phone_number())
+first_name=fake.first_name()
+last_name=fake.last_name()
+city=fake.city()
+street_address=fake.street_address()
+state=fake.state()
+zipcode=fake.zipcode()
+phone_number=fake.phone_number()
 
 def click_xpath(driver,elemet):
     driver.find_element_by_xpath(elemet).click()
@@ -67,7 +67,6 @@ def get_random_string(length):
     return result_str
 
 def randomnumber(inicio,fin):
-    seed(1)
     for _ in range(fin):
         value = randint(inicio, fin)
         return value
@@ -76,6 +75,14 @@ def iselementpresent(driver,by):
     try:
         sleep(1)
         driver.find_element_by_xpath(by);
+        return True
+    except NoSuchElementException:
+        return False
+
+def iselementpresent_css(driver,by):
+    try:
+        sleep(1)
+        driver.find_element_by_css_selector(by);
         return True
     except NoSuchElementException:
         return False
@@ -90,6 +97,11 @@ def iselementpresent_id(driver,by):
 
 def elementdisplayed(driver,elemet):
     if driver.find_element_by_xpath(elemet).is_displayed():
+        return True
+    else:
+        return False
+def elementdisplayed_css(driver,elemet):
+    if driver.find_element_by_css_selector(elemet).is_displayed():
         return True
     else:
         return False
@@ -173,7 +185,7 @@ def datosusurio(driver):
     try:
         global captche
         global opt
-        send_keys_id(driver,"ap_customer_name","DAVID REYES")
+        send_keys_id(driver,"ap_customer_name",first_name)
         sleep(0.8)
         send_keys_id(driver,"ap_email",correo)
         sleep(0.8)
@@ -258,52 +270,112 @@ def datosusurio(driver):
             restart(driver)
     except Exception as ex:
         print(str(ex))
+        
     
 
 def edad(driver):
-    print("")
-    sleep(50)
+    try:
+        sleep(1)
+        selectmonh = Select(driver.find_element_by_id("select-birthday-month"))
+        selectmonh.select_by_value(str(randomnumber(1,10)))
+        sleep(0.8)
+        selectdate = Select(driver.find_element_by_id("select-birthday-date"))
+        selectdate.select_by_visible_text(str(randomnumber(1,20)))
+        sleep(2)
+        if(iselementpresent_id(driver,"post-reg-submit")):
+            sleep(2)
+            click_id(driver,"post-reg-submit")
+        else:
+            restart(driver)
+        if(tiempoelemento_id(driver,"lastName")):
+            datosfake(driver)
+        else:
+            restart(driver)
+        
+    except Exception as ex:
+        print(str(ex))
+    
+
+def datosfake(driver):
+    try:
+        send_keys_id(driver,"lastName",last_name)  
+        sleep(1)
+        send_keys_id(driver,"addressLine1",street_address) 
+        sleep(1) 
+        selectcountry = Select(driver.find_element_by_id("addressCountryCode"))
+        selectcountry.select_by_value("US")
+        sleep(1)
+        send_keys_id(driver,"city","NEW YORK") 
+        sleep(1)
+        selectstate = Select(driver.find_element_by_id("addressState"))
+        selectstate.select_by_value("NY") 
+        sleep(1)
+        send_keys_id(driver,"postalCode","10001")  
+        sleep(1)
+        send_keys_id(driver,"phoneNumber","213254"+str(randomnumber(1000,9999))+"")  
+        sleep(2)
+        click_id(driver,"indDefault")
+        sleep(2)
+        click_id(driver,"save")
+        sleep(3)
+        if tiempoelemento(driver,"//input[contains(@data-at,'continueToPaymentOptions')]"):
+            click_xpath(driver,"//input[contains(@data-at,'continueToPaymentOptions')]")
+        else:
+            restart(driver)
+        sleep(2)
+        if(tiempoelemento_id(driver,"ccnumber")):
+            pagar(driver)
+        else:
+            restart(driver)
+    except Exception as ex:
+        print(str(ex))
+        sleep(100)
+    
 
 def selectproducto(driver):
-    sleep(2)
-    if(iselementpresent(driver,"//*[@id='sizeList']/div")):
-        click_xpath(driver,"//*[@id='sizeList']/div")
-        sleep(1)
-    if(iselementpresent(driver,"//*[@id='sizeList']/div[1]")):
-        click_xpath(driver,"//*[@id='sizeList']/div[1]")
-        sleep(1)
-
-    if(tiempoelemento(driver,"/html[1]/body[1]/div[12]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[3]/div[3]/button[1]/span[1]")):
-        sleep(1)
-        click_xpath(driver,"/html[1]/body[1]/div[12]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[3]/div[3]/button[1]/span[1]")
-    else:
-        restart(driver)
-    
-    sleep(3)
-
-    if(tiempoelemento(driver,"//button[@class='pdp-button  '][contains(.,'Checkout')]")):
-        click_xpath(driver,"//button[@class='pdp-button  '][contains(.,'Checkout')]")
-    else:
-        restart(driver)
-    sleep(2)
-    if(tiempoelemento(driver,"//a[@id='checkoutButtonPrimary']")):
-        click_xpath(driver,"//a[@id='checkoutButtonPrimary']")
-        sleep(3)
-    else:
-        restart(driver)
-
-    if(tiempoelemento_id(driver,"createAccountSubmit")):
-        click_id(driver,"createAccountSubmit")
+    try:
         sleep(2)
-    else:
-        restart(driver)
+        if(iselementpresent(driver,"//*[@id='sizeList']/div")):
+            click_xpath(driver,"//*[@id='sizeList']/div")
+            sleep(1)
+        if(iselementpresent(driver,"//*[@id='sizeList']/div[1]")):
+            click_xpath(driver,"//*[@id='sizeList']/div[1]")
+            sleep(1)
 
-    getemail(driver)
+        if(tiempoelemento(driver,"/html[1]/body[1]/div[12]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[3]/div[3]/button[1]/span[1]")):
+            sleep(1)
+            click_xpath(driver,"/html[1]/body[1]/div[12]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[3]/div[3]/button[1]/span[1]")
+        else:
+            restart(driver)
+        
+        sleep(3)
 
-    if(tiempoelemento_id(driver,"ap_customer_name")):
-        datosusurio(driver)
-    else:
-        restart(driver)
+        if(tiempoelemento(driver,"//button[@class='pdp-button  '][contains(.,'Checkout')]")):
+            click_xpath(driver,"//button[@class='pdp-button  '][contains(.,'Checkout')]")
+        else:
+            restart(driver)
+        sleep(2)
+        if(tiempoelemento(driver,"//a[@id='checkoutButtonPrimary']")):
+            click_xpath(driver,"//a[@id='checkoutButtonPrimary']")
+            sleep(3)
+        else:
+            restart(driver)
+
+        if(tiempoelemento_id(driver,"createAccountSubmit")):
+            click_id(driver,"createAccountSubmit")
+            sleep(2)
+        else:
+            restart(driver)
+
+        getemail(driver)
+
+        if(tiempoelemento_id(driver,"ap_customer_name")):
+            datosusurio(driver)
+        else:
+            restart(driver)
+    except Exception as ex:
+        print(str(ex))
+    
 
 
 
@@ -321,7 +393,7 @@ def load():
     sleep(1)
     #correo="joseffernandez3"+get_random_string(5)+"@gmail.com"
     clave=get_random_string(10)
-      
+    
 
     try:
         ##PAIS DIFERENTE A ESTDOS UNIDOS
@@ -356,8 +428,7 @@ def load():
         #print(str(ex))
         restart(driver)
 
-def test_func(x):
-    return x + 1
+
 
 def pagar(driver):
     try:
@@ -369,32 +440,23 @@ def pagar(driver):
                mes=datos[1]
                anio=datos[2]
                ccv=datos[3]
-               driver.switch_to.frame(driver.find_element_by_xpath("//*[@id='eProtect-iframe']"))
-               sleep(0.8)
-               send_keys_xpath(driver,"//*[@id='accountNumber']",cc)
-               sleep(0.3)
-               select = Select(driver.find_element_by_xpath("//*[@id='expMonth']"))
-               select.select_by_value(mes)
-               sleep(0.3)
-               selectanio = Select(driver.find_element_by_xpath("//*[@id='expYear']"))
-               selectanio.select_by_visible_text(anio)
-               sleep(0.3)
-               if len(ccv)==3:
-                   send_keys_xpath(driver,"//*[@id='cvv']",'000')
-               if len(ccv)==4:
-                   send_keys_xpath(driver,"//*[@id='cvv']",'0000')
-               sleep(0.3)
-               driver.switch_to.parent_frame()
+               send_keys_id(driver,"ccnumber",cc)
                sleep(1)
-               click_xpath(driver,"//*[@id='checkout-payment-options']/div/div[4]/div[3]/div/form/div[4]/div[2]/button[2]")
-               sleep(0.3)
-               if tiempoelemento(driver,"//*[@id='checkout-commit-order']/div/div/form/div[2]/div[2]/button"):
-                   submit_xpath(driver,"//*[@id='checkout-commit-order']/div/div/form/div[2]/div[2]/button")
-                   sleep(0.3)
+               selectmes = Select(driver.find_element_by_name("creditCardViewBean.expirationMonth"))
+               sleep(1)
+               selectmes.select_by_visible_text(mes)
+               sleep(1)
+               selectanio = Select(driver.find_element_by_name("creditCardViewBean.expirationMonth"))
+               sleep(1)
+               selectanio.select_by_visible_text(anio)
+               click_id(driver,"continue")
+               sleep(3)
+               if(tiempoelemento_id(driver,"finalizeOrder")):
+                   click_id(driver,"finalizeOrder")
                else:
                    restart(driver)
+               sleep(1)
 
-               sleep(0.3)
 
                if confirmar(driver):
                    
@@ -417,44 +479,47 @@ def pagar(driver):
 
 
 def confirmar(driver):
-    estado = "";
-    resp = False;
-    tiempo = 0;
+    try:
+        estado = "";
+        resp = False;
+        tiempo = 0;
 
-    while estado=="":
-        if tiempo<30:
-            if iselementpresent(driver,"//*[@id='header-main-wrap']/div[3]/div/div/div/div"):
-                if elementdisplayed(driver,"//*[@id='header-main-wrap']/div[3]/div/div/div/div"):
-                    if driver.find_element_by_xpath("//*[@id='header-main-wrap']/div[3]/div/div/div/div").text != "" :
-                        estado = "dead";
-            if iselementpresent(driver,"//*[@id='skip-nav']/div/div/div/div[1]/div/div/p[1]"):
-                if elementdisplayed(driver,"//*[@id='skip-nav']/div/div/div/div[1]/div/div/p[1]"):
-                    if driver.find_element_by_xpath("//*[@id='skip-nav']/div/div/div/div[1]/div/div/p[1]").text != "" :
+        while estado=="":
+            if tiempo<30:
+                if iselementpresent(driver,"//*[@id='confirm']/div[2]/div[1]"):
+                    estado = "dead";
+                
+                if iselementpresent_css(driver,"#content > div.page-order-confirmation.margin-top"):
+                    if(elementdisplayed_css(driver,"elementdisplayed_css")):
                         estado = "live";
+            else:
+                estado = "error";
+            tiempo=tiempo+1
 
-            if iselementpresent(driver,"//*[@id='extole-js-panel-email']/form/div[1]/div[1]/div/ul/li[1]/span"):
-                if elementdisplayed(driver,"//*[@id='extole-js-panel-email']/form/div[1]/div[1]/div/ul/li[1]/span"):
-                    if driver.find_element_by_xpath("//*[@id='extole-js-panel-email']/form/div[1]/div[1]/div/ul/li[1]/span").text != "" :
-                        estado = "live";
-            
-        else:
-            estado = "error";
-        tiempo=tiempo+1
+        if estado=="dead":
+            sleep(1)
+            click_xpath(driver,"//*[@id='submitOrderForm']/div[1]/div/div[2]/div[1]/a")
+            sleep(2)
+            if(tiempoelemento_id(driver,"addCreditCardButton")):
+                click_id(driver,"addCreditCardButton")
+            else:
+                restart(driver)
+            sleep(1)
+            if(tiempoelemento_id(driver,"ccnumber")):
+                return False
+            else:
+                restart(driver)
+                return False
 
-    if estado=="dead":
-        sleep(1)
-        driver.execute_script("document.querySelector('#checkout-payment-options > div > div.section-review-header.row.row-tight > div.col-xs-5.section-review-change-wrapper > a').click();")
-        sleep(2)
-        return False
+        if estado=="live":
+            return True
 
-    if estado=="live":
-        return True
-
-    if estado=="error":
-        restart(driver)
-        return False
-
-
+        if estado=="error":
+            restart(driver)
+            return False
+    except Exception as ex:
+        print(str(ex))
+    
 
 try:
     #data = (sys.argv[1])
@@ -470,7 +535,7 @@ data= (data.replace(" ",""))
 data=data.split(",");
 # for a in range(0,len(data)):
 #     print(data[a])
-
+#print(randomnumber(1,100))
 load()
 
 

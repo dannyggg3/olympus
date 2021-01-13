@@ -576,7 +576,7 @@ namespace Checker_Olimpus.Gods
 
         private void edad()
         {
-
+ 
             ExecuteRefreshProgressThread(40, "Zona vip...", "Success");
             var fmes = new SelectElement(athena.FindElement(By.Id("select-birthday-month")));
             fmes.SelectByValue(RandomNumber(1, 10).ToString());

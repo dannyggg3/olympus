@@ -47,3 +47,12 @@
 [0113/130548.028:ERROR:exception_snapshot_win.cc(99)] thread ID 57504 not found in process
 [0113/130548.042:ERROR:process_reader_win.cc(123)] NtOpenThread: {Acceso denegado} Un proceso ha solicitado acceso a un objeto, pero no se le han concedido esos derechos de acceso. (0xc0000022)
 [0113/130548.042:ERROR:exception_snapshot_win.cc(99)] thread ID 59092 not found in process
+[0113/154041.581:ERROR:process_reader_win.cc(123)] NtOpenThread: {Acceso denegado} Un proceso ha solicitado acceso a un objeto, pero no se le han concedido esos derechos de acceso. (0xc0000022)
+[0113/154041.542:ERROR:process_reader_win.cc(123)] NtOpenThread: {Acceso denegado} Un proceso ha solicitado acceso a un objeto, pero no se le han concedido esos derechos de acceso. (0xc0000022)
+[0113/154041.821:ERROR:exception_snapshot_win.cc(99)] thread ID 58360 not found in process
+[0113/154041.821:ERROR:exception_snapshot_win.cc(99)] thread ID 12100 not found in process
+[0113/154512.415:ERROR:process_reader_win.cc(123)] NtOpenThread: {Acceso denegado} Un proceso ha solicitado acceso a un objeto, pero no se le han concedido esos derechos de acceso. (0xc0000022)
+[0113/154512.417:ERROR:exception_snapshot_win.cc(99)] thread ID 44220 not found in process
+[0113/154512.435:ERROR:process_reader_win.cc(151)] SuspendThread: Acceso denegado. (0x5)
+[0113/154512.436:ERROR:process_reader_win.cc(123)] NtOpenThread: {Acceso denegado} Un proceso ha solicitado acceso a un objeto, pero no se le han concedido esos derechos de acceso. (0xc0000022)
+[0113/154512.436:ERROR:exception_snapshot_win.cc(99)] thread ID 44092 not found in process
