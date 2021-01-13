@@ -3,6 +3,8 @@
 // This is the data you want to pass to Python
 $data = array('');
 
+
+
 // Execute the python script with the JSON data
 $result = shell_exec('python C:/xampp/htdocs/olapk/chicos.py ' . escapeshellarg(json_encode($data)));
 

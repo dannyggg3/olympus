@@ -199,8 +199,6 @@ def load():
         if tiempoelemento(driver,"//*[@id='checkout-shipping-options']/div/div[1]/form/div[3]/div[2]/button"):
             click_xpath(driver,"//*[@id='checkout-shipping-options']/div/div[1]/form/div[3]/div[2]/button")
             sleep(1)
-            
-            
         else:
             restart(driver)
         
