@@ -11,11 +11,6 @@ from selenium.common.exceptions import NoSuchElementException
 from random import seed
 from random import randint
 from time import sleep
-import sentry_sdk
-sentry_sdk.init(
-    "https://bed75d6213c14bbc8cf160276a94e04f@o503926.ingest.sentry.io/5589714",
-    traces_sample_rate=1.0
-)
 import sys, json, time
 
 global data
@@ -53,7 +48,7 @@ def iselementpresent(driver,by):
 def iselementpresent_id(driver,by):
     try:
         sleep(1)
-        driver.find_element_by_id(by);
+        driver.find_element_by_id(by)
         return True
     except NoSuchElementException:
         return False
@@ -322,7 +317,7 @@ data= (data.replace("[",""))
 data= (data.replace("]",""))
 data= (data.replace(" ",""))
 
-data=data.split(",");
+data=data.split(",")
 # for a in range(0,len(data)):
 #     print(data[a])
 

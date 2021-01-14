@@ -12,13 +12,7 @@ from selenium.common.exceptions import NoSuchElementException
 from random import seed
 from random import randint
 from time import sleep
-import sentry_sdk
 from captche import imagencaptche
-
-sentry_sdk.init(
-    "https://bed75d6213c14bbc8cf160276a94e04f@o503926.ingest.sentry.io/5589714",
-    traces_sample_rate=1.0
-)
 import sys, json, time
 
 global data
@@ -147,7 +141,10 @@ def restart(driver):
      driver.close()
      driver.quit()
      sleep(1)
-     load()
+     if num<len(data):
+         load()
+
+     
 
 def sum():
     global num
@@ -177,7 +174,7 @@ def getemail(driver):
         driver.switch_to.window(driver.window_handles[0])
         return correo
     except Exception as ex:
-        print(str(ex))
+        print("EMAIL "+str(ex))
     
 
 
@@ -227,12 +224,12 @@ def datosusurio(driver):
         #puzzle
         if(iselementpresent(driver,"//*[@id='cvf-page-content']/div/div/div/div[1]/span")):
             texto=driver.find_element_by_xpath("//*[@id='cvf-page-content']/div/div/div/div[1]/span").text
-            if(texto.strip()=="Resuelve este puzle para que sepamos que eres una persona real"):
+            if(texto.strip()=="Resuelve este puzle para que sepamos que eres una persona real" or texto.strip()=="Please solve this puzzle so we know you're a real person"):
                 restart(driver)
         #codigo web
         if(iselementpresent(driver,"//*[@id='cvf-page-content']/div/div/div[1]/form/div[1]/div[1]/h1")):
             texto=driver.find_element_by_xpath("//*[@id='cvf-page-content']/div/div/div[1]/form/div[1]/div[1]/h1").text
-            if(texto.strip()=="Verificar dirección de correo electrónico"):
+            if(texto.strip()=="Verificar dirección de correo electrónico" or texto.strip()=="Verify email address"):
                 sleep(1)
                 driver.switch_to.window(driver.window_handles[1])
                 sleep(0.5)
@@ -269,7 +266,10 @@ def datosusurio(driver):
         else:
             restart(driver)
     except Exception as ex:
-        print(str(ex))
+        # print("DATOS USUARIO "+str(ex))
+        # sleep(500)
+        restart(driver)
+
         
     
 
@@ -293,7 +293,8 @@ def edad(driver):
             restart(driver)
         
     except Exception as ex:
-        print(str(ex))
+        #print("edad "+str(ex))
+        restart(driver)
     
 
 def datosfake(driver):
@@ -317,7 +318,7 @@ def datosfake(driver):
         click_id(driver,"indDefault")
         sleep(2)
         click_id(driver,"save")
-        sleep(3)
+        sleep(5)
         if tiempoelemento(driver,"//input[contains(@data-at,'continueToPaymentOptions')]"):
             click_xpath(driver,"//input[contains(@data-at,'continueToPaymentOptions')]")
         else:
@@ -328,8 +329,9 @@ def datosfake(driver):
         else:
             restart(driver)
     except Exception as ex:
-        print(str(ex))
-        sleep(100)
+        # print("DATOS FAKE "+str(ex))
+        # sleep(100)
+        restart(driver)
     
 
 def selectproducto(driver):
@@ -374,7 +376,8 @@ def selectproducto(driver):
         else:
             restart(driver)
     except Exception as ex:
-        print(str(ex))
+        #print(str(ex))
+        restart(driver)
     
 
 
@@ -444,9 +447,9 @@ def pagar(driver):
                sleep(1)
                selectmes = Select(driver.find_element_by_name("creditCardViewBean.expirationMonth"))
                sleep(1)
-               selectmes.select_by_visible_text(mes)
+               selectmes.select_by_visible_text(str(int(mes)))
                sleep(1)
-               selectanio = Select(driver.find_element_by_name("creditCardViewBean.expirationMonth"))
+               selectanio = Select(driver.find_element_by_name("creditCardViewBean.expirationYear"))
                sleep(1)
                selectanio.select_by_visible_text(anio)
                click_id(driver,"continue")
@@ -474,14 +477,14 @@ def pagar(driver):
            sys.exit(1)
 
     except Exception as ex:
-        print(str(ex))
+        # print("PAGAR "+str(ex))
+        # sleep(100)
         restart(driver)
 
 
 def confirmar(driver):
     try:
         estado = "";
-        resp = False;
         tiempo = 0;
 
         while estado=="":
@@ -490,7 +493,7 @@ def confirmar(driver):
                     estado = "dead";
                 
                 if iselementpresent_css(driver,"#content > div.page-order-confirmation.margin-top"):
-                    if(elementdisplayed_css(driver,"elementdisplayed_css")):
+                    if(elementdisplayed_css(driver,"#content > div.page-order-confirmation.margin-top")):
                         estado = "live";
             else:
                 estado = "error";
@@ -518,12 +521,14 @@ def confirmar(driver):
             restart(driver)
             return False
     except Exception as ex:
-        print(str(ex))
+        #print("CONFIRMAR "+str(ex))
+        restart(driver)
+        
     
 
 try:
-    #data = (sys.argv[1])
-    data="[ 4168328963301630|01|2024|283 , 5523140001001057|01|2024|644 , 5111380100767442|06|2022|502 ]"
+    data = (sys.argv[1])
+    #data="[ 4168328963301630|01|2024|283 , 5523140001001057|01|2024|644 , 5111380100767442|06|2022|502 ]"
    
 except:
     print ('ERROR')
