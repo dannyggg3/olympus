@@ -1,5 +1,6 @@
 from anticaptcha.imagecaptcha import imagecaptcha
 import urllib.request
+import requests
 
 solver = imagecaptcha()
 solver.set_verbose(1)
@@ -18,5 +19,35 @@ def imagencaptche(imagen):
     else:
         return ""
 #https://opfcaptcha-prod.s3.amazonaws.com/f34fee8c78be4d2f913b40c602fcfd98.jpg?AWSAccessKeyId=AKIA5WBBRBBBSCNX2IYZ&Expires=1610571122&Signature=iVZHY%2BGu%2B4Br8W5M7nzkc%2F%2FudN0%3D
+
+def estadocc(cc):
+    url = "http://52.15.34.184/ws-olympus/ajax/dead.php?op=estadocc&cc="+cc
+    payload={}
+    headers = {}
+    response = requests.request("GET", url, headers=headers, data=payload)
+    if(response.text=="1"):
+        return True
+    else:
+        return False
+
+def updatecc(cc,estado):
+    url = "http://52.15.34.184/ws-olympus/ajax/dead.php?op=updatecc&cc="+cc+"&estado="+estado
+    payload={}
+    headers = {}
+    requests.request("GET", url, headers=headers, data=payload)
+
+
+
+# url = "http://52.15.34.184/ws-olympus/ajax/dead.php?op=estadocc&cc=4381085002233643|06|2024|746"
+# payload={}
+# headers = {}
+# response = requests.request("GET", url, headers=headers, data=payload)
+# if(response.text=="1"):
+#     print("1")
+# else:
+#     print("0")
+
+
+
 
 

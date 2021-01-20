@@ -6,16 +6,8 @@ header("Access-Control-Allow-Origin: *");
 
 $obj = json_decode(file_get_contents('php://input'));
 
-
-$data = array(($obj)->bin->bin);
-
-
-
-
-
-
-
-
+if(!empty(($obj)->bin->bin)){
+    $data = array(($obj)->bin->bin);
 
 // Execute the python script with the JSON data
 $var = shell_exec('python C:/xampp/htdocs/olympus/generador.py ' . escapeshellarg(json_encode($data)));
@@ -33,6 +25,9 @@ echo json_encode($result);
 // $resultData = json_decode($result, true);
 // // This will contain: array('status' => 'Yes!')
 // var_dump($resultData);
+}
+
+
 ?>
 
 

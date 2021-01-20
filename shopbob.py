@@ -13,6 +13,8 @@ from random import seed
 from random import randint
 from time import sleep
 from captche import imagencaptche
+from captche import estadocc
+from captche import updatecc
 import sys, json, time
 
 global data
@@ -151,6 +153,10 @@ def sum():
     global cont
     num+=1
     cont+=1
+
+def sumNum():
+    global num
+    num+=1
 
 def getemail(driver):
     try:
@@ -436,9 +442,17 @@ def load():
 def pagar(driver):
     try:
        #print("pagaaaar")
+       contcc=0
+       while contcc==0:
+           resp=estadocc(data[num])
+           if(resp==False):
+               sumNum()
+           else:
+               contcc=1
+               
        if num<len(data):
            if cont<3:
-               datos = data[num].split('|');
+               datos = data[num].split('|')
                cc=datos[0]
                mes=datos[1]
                anio=datos[2]
@@ -462,12 +476,13 @@ def pagar(driver):
 
 
                if confirmar(driver):
-                   
+
+                   updatecc(data[num],"live")
                    print("live "+str(data[num]))
                    sum()
-                   restart(driver);
+                   restart(driver)
                else:
-                   
+                   updatecc(data[num],"dead")
                    print("dead "+str(data[num]))
                    sum()
                    pagar(driver)
@@ -484,19 +499,19 @@ def pagar(driver):
 
 def confirmar(driver):
     try:
-        estado = "";
-        tiempo = 0;
+        estado = ""
+        tiempo = 0
 
         while estado=="":
             if tiempo<30:
                 if iselementpresent(driver,"//*[@id='confirm']/div[2]/div[1]"):
-                    estado = "dead";
+                    estado = "dead"
                 
                 if iselementpresent_css(driver,"#content > div.page-order-confirmation.margin-top"):
                     if(elementdisplayed_css(driver,"#content > div.page-order-confirmation.margin-top")):
-                        estado = "live";
+                        estado = "live"
             else:
-                estado = "error";
+                estado = "error"
             tiempo=tiempo+1
 
         if estado=="dead":
@@ -537,7 +552,7 @@ data= (data.replace("[",""))
 data= (data.replace("]",""))
 data= (data.replace(" ",""))
 
-data=data.split(",");
+data=data.split(",")
 # for a in range(0,len(data)):
 #     print(data[a])
 #print(randomnumber(1,100))
