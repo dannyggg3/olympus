@@ -1,0 +1,345 @@
+<?php 
+
+	header("Access-Control-Allow-Methods: PUT, GET, POST, DELETE, OPTIONS");
+	header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding");
+	header("Access-Control-Allow-Origin: *");
+    require_once "../modelos/Dead.php";
+    
+    $licence_id=isset($_POST["licence_id"])? limpiarCadena($_POST["licence_id"]):"";
+    $cc=isset($_POST["cc"])? limpiarCadena($_POST["cc"]):"";
+    $date=isset($_POST["date"])? limpiarCadena($_POST["date"]):"";
+    $sql=isset($_POST["sql"])? limpiarCadena($_POST["sql"]):"";
+    $gate_id=isset($_POST["gate_id"])? limpiarCadena($_POST["gate_id"]):"";
+
+	$dead=new Dead();
+	
+	switch ($_GET["op"]){
+
+        case 'login':
+
+            $obj = json_decode(file_get_contents('php://input'));
+
+            if(!empty($obj->usuario)){
+                $rspta=$dead->login($obj->usuario,$obj->clave)->fetch_object();
+                if(!empty($rspta)){
+
+                    if((int)$rspta->credits >= 5){
+                        $gates=$dead->gates();
+
+                        while($row=$gates->fetch_object()){
+                            $resp[]=$row;
+                        }
+    
+                        if(!empty($resp)){
+                            $gates=$resp;
+                        }else{
+                            $gates=[];
+                        }
+    
+                        $resp=array("estado"=>"ok",
+                                    "usuario"=>$rspta,
+                                    "gates"=>$gates,
+                                    "mensaje"=>"Bienvenido");
+                        echo json_encode($resp);
+                    }else{
+                        $resp=array("estado"=>"error",
+                                "mensaje"=>"Creditos insuficientes para ingresar al OLYMPUS");
+                    echo json_encode($resp);
+                    }
+
+                    
+        
+                }else{
+                    $resp=array("estado"=>"error",
+                                "mensaje"=>"Error de usuario o clave");
+                    echo json_encode($resp);
+                } 
+            }
+            
+        break;
+
+        case 'estadocc':
+            if(!empty($_GET['cc'])){
+                
+                $resp=$dead->estadocc($_GET['cc']);
+                if($resp==false){
+                    echo '0';
+                }else{
+                    if(!empty($resp->fetch_object())){
+                        echo '1';
+                    }else{
+                        echo '0';
+                    }
+                }
+                
+            }
+        
+        break;
+
+        case 'cancelar':
+            $obj = json_decode(file_get_contents('php://input'));
+            if(!empty($obj->usuario)){
+
+                $rspta=$dead->cancelar($obj->usuario);
+
+                if($rspta){
+                    $resp=array("estado"=>"ok",
+                                "mensaje"=>"Cancelado el proceso");
+                    echo json_encode($resp);
+                }else{
+                    $resp=array("estado"=>"error",
+                                "mensaje"=>"Error de usuario o clave");
+                    echo json_encode($resp);
+                } 
+            }
+
+        break;
+
+        case 'misccs':
+
+            $obj = json_decode(file_get_contents('php://input'));
+            if(!empty($obj->usuario)){
+
+                $credits=$dead->creditos($obj->usuario)->fetch_object();
+
+                $rsptalives=$dead->selectCcsLive20($obj->usuario);
+
+                $lives="";
+                    while($row=$rsptalives->fetch_object()){
+                        $lives.=$row->cc."\n";
+                    }
+
+                $rsptaDeads=$dead->selectCcsDead20($obj->usuario);
+
+                $deads="";
+                    while($row=$rsptaDeads->fetch_object()){
+                        $deads.=$row->cc."\n";
+                    }
+
+                if(!empty($rsptalives)){
+                    $resp=array("estado"=>"ok",
+                                "lives"=>$lives,
+                                "deads"=>$deads,
+                                "credits"=>$credits->credits
+                            );
+                    echo json_encode($resp);
+                }else{
+                    $resp=array("estado"=>"error",
+                                "mensaje"=>"Error del sistema");
+                    echo json_encode($resp);
+                } 
+            } 
+
+        break;
+
+        case 'selectCcs':
+            $obj = json_decode(file_get_contents('php://input'));
+            if(!empty($obj->usuario)){
+
+                $rspta=$dead->selectCcs($obj->usuario,$obj->id);
+
+                $credits=$dead->creditos($obj->usuario)->fetch_object();
+
+                $test="";
+                    while($row=$rspta->fetch_object()){
+                        $test.=$row->cc."\n";
+                    }
+                
+
+                $rsptalives=$dead->selectCcsLive($obj->usuario,$obj->id);
+
+                $lives="";
+                    while($row=$rsptalives->fetch_object()){
+                        $lives.=$row->cc."\n";
+                    }
+
+                $rsptaDeads=$dead->selectCcsDead($obj->usuario,$obj->id);
+
+                $deads="";
+                    while($row=$rsptaDeads->fetch_object()){
+                        $deads.=$row->cc."\n";
+                    }
+
+                if(!empty($rspta)){
+                    $resp=array("estado"=>"ok",
+                                "test"=>$test,
+                                "lives"=>$lives,
+                                "deads"=>$deads,
+                                "credits"=>$credits->credits
+                            );
+                    echo json_encode($resp);
+                }else{
+                    $resp=array("estado"=>"error",
+                                "mensaje"=>"Error del sistema");
+                    echo json_encode($resp);
+                } 
+            }
+
+        break;
+
+        case 'guardarccs':
+
+            $obj = json_decode(file_get_contents('php://input'));
+
+            if(!empty($obj->usuario)){
+                $rspta=$dead->login($obj->usuario,$obj->clave)->fetch_object();
+                if(!empty($rspta)){
+                    if((int)$rspta->credits>=5){
+
+                        $estadoUsuario=$dead->estadousuario($obj->usuario)->fetch_object();
+                        if(empty($estadoUsuario)){
+                            $resp=explode("\n",$obj->ccs);
+                            $cont=0;
+    
+                            while($cont<count($resp)){
+                                $dead->insertapk($resp[$cont],$obj->usuario,$obj->id,$obj->gate);
+                                $cont++;
+                            }
+    
+                            if($obj->gate==3){
+                                $result = shell_exec('python C:/xampp/htdocs/olympus/chicos.py ' . escapeshellarg(json_encode($resp)));
+                            }
+
+                            if($obj->gate==8){
+                                $result = shell_exec('python C:/xampp/htdocs/olympus/shopbob.py ' . escapeshellarg(json_encode($resp)));
+                            }
+
+                            
+    
+                        }else{
+                            $resp=array("estado"=>"error",
+                                        "mensaje"=>"Tienes un identificador corriendo");
+                                        echo json_encode($resp);
+                        }
+
+                        // $resp=array("estado"=>"ok",
+                        // "mensaje"=>"Iniciando");
+                        // echo json_encode($resp);
+
+                    }else{
+                        $resp=array("estado"=>"error",
+                        "mensaje"=>"No posee creditos");
+                        echo json_encode($resp);
+                    }
+                }else{
+                    $resp=array("estado"=>"error",
+                                "mensaje"=>"Error de usuario o clave");
+                    echo json_encode($resp);
+                } 
+            }
+
+
+        break;
+
+        case 'updatecc':
+            if(!empty($_GET['cc'])){
+                
+                $resp=$dead->updateCcApk($_GET['cc'],$_GET['estado']);
+                if($resp){
+                    echo '1';
+                }else{
+                    echo '0';
+                }
+            }
+        break;
+
+		case 'saveDead':
+                $rspta=$dead->insertDead($licence_id,$cc,$date);
+
+                if($rspta){
+                    echo '1';
+                }else{
+                    echo '0';
+                }
+        break;
+        
+        case 'selectDead':
+            $rspta=$dead->selectDead();
+            while($reg=$rspta->fetch_object()){
+               $resp[]=$reg;
+            }
+            if(empty($resp)){
+                $rspta=array("status"=>"error",
+                             "mensaje"=>'sin datos');
+                    echo json_encode($rspta);
+            }else{
+                $reeturn=array("status"=>'Ok',
+                                "cc"=>$resp);
+                echo json_encode($reeturn);
+            }
+        break;
+        
+    case 'proxy':
+		$resp=$dead->proxy()->fetch_object();
+		if(!empty($resp)){
+			echo $resp->list_protocol."://".$resp->list_ip.":".$resp->list_port;
+
+		}else{
+			echo "0";
+		}
+		
+	break;
+	
+	case 'proxyUp':
+	    
+		$resp=$dead->proxyUp($_GET['ip']);
+		
+	break;
+
+        case 'selectDeadId':
+            $rspta=$dead->selectDeadLicence( $licence_id);
+            $deads='';
+            
+            while($row=$rspta->fetch_object()){
+            $deads.=$row->cc. ' ' .$row->date. '*';
+            }
+            echo $deads;
+        break;
+        
+          case 'selectGateBin':
+
+            $rspta=$dead->gatesBins( $cc);
+            $gates='';
+            while($row=$rspta->fetch_object()){
+
+            $gates.=$row->name. '*';
+
+            }
+            
+            echo $gates;
+        break;
+
+
+        case 'selectSQL':
+            $rspta=$dead->selectSQL($sql);
+            while($reg=$rspta->fetch_object()){
+                $resp[]=$reg;
+             }
+            if(empty($resp)){
+                $rspta=array("status"=>"error",
+                                "mensaje"=>'No hay datos');
+                    echo json_encode($rspta);
+            }else{
+                $reeturn=array("status"=>'Ok',
+                                "datos"=>$resp);
+                echo json_encode($reeturn);
+            }
+        break;
+
+        case 'insertLive':
+            $rspta=$dead->insertLive($licence_id,$gate_id,$cc,$date);
+
+            if($rspta){
+                echo '1';
+            }else{
+                echo '0';
+            }
+        break;
+        
+		default:
+		echo 'ENVIAR LA VARIABLE OP POR METODO GET';
+		break;
+		
+
+	}
+?>
