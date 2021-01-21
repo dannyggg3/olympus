@@ -4,7 +4,7 @@ import requests
 
 solver = imagecaptcha()
 solver.set_verbose(1)
-solver.set_key("02c628e45f6f55e7cf03eedf069f8882")
+solver.set_key("6f54a46ad8011039ab1328e20100b896")
 
 def imagencaptche(imagen):
     # The following way works. Ref: https://stackoverflow.com/a/45358832/6064933

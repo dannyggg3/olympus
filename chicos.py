@@ -11,6 +11,8 @@ from selenium.common.exceptions import NoSuchElementException
 from random import seed
 from random import randint
 from time import sleep
+from captche import estadocc
+from captche import updatecc
 import sys, json, time
 
 global data
@@ -95,11 +97,23 @@ def sum():
 
 def load():
     #print("inicio")
+
+    contcc=0
+    while contcc==0:
+        resp=estadocc(data[num])
+        if(resp==False):
+            sumNum()
+        else:
+            contcc=1
+
+    if num>=len(data):
+        sys.exit(1)
+
     options = webdriver.ChromeOptions()
     options.add_argument("--window-size=1920,1080")
     options.add_argument("--blink-settings=imagesEnabled=false")
     options.add_argument("--incognito")
-    #options.set_headless()
+    options.set_headless()
     driver = webdriver.Chrome(options=options)
     driver.get("https://www.chicos.com/store/category/jewelry+sale+starting+at+6+99/cat17469286/?sortOrder=lowToHigh")
     sleep(1)
@@ -209,9 +223,22 @@ def load():
 def test_func(x):
     return x + 1
 
+def sumNum():
+    global num
+    num+=1
+
 def pagar(driver):
     try:
        #print("pagaaaar")
+       contcc=0
+       while contcc==0:
+           resp=estadocc(data[num])
+           if(resp==False):
+               sumNum()
+           else:
+               contcc=1
+       if(num>=len(data)):
+           sys.exit(1)
        if num<len(data):
            if cont<3:
                datos = data[num].split('|');
@@ -247,12 +274,12 @@ def pagar(driver):
                sleep(0.3)
 
                if confirmar(driver):
-                   
+                   updatecc(data[num],"live")
                    print("live "+str(data[num]))
                    sum()
                    restart(driver);
                else:
-                   
+                   updatecc(data[num],"dead")
                    print("dead "+str(data[num]))
                    sum()
                    pagar(driver)

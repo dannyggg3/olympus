@@ -390,13 +390,24 @@ def selectproducto(driver):
 
 def load():
     #print("inicio")
+    
     global clave
     global producto
+    contcc=0
+    while contcc==0:
+        resp=estadocc(data[num])
+        if(resp==False):
+            sumNum()
+        else:
+            contcc=1
+
+    if num>=len(data):
+        sys.exit(1)
     options = webdriver.ChromeOptions()
     options.add_argument("--window-size=1920,1080")
     options.add_argument("--blink-settings=imagesEnabled=false")
     options.add_argument("--incognito")
-    #options.set_headless()
+    options.set_headless()
     driver = webdriver.Chrome(options=options)
     driver.get("https://www.shopbop.com/jewelry-accessories/br/v=1/13539.htm")
     sleep(1)
@@ -444,11 +455,14 @@ def pagar(driver):
        #print("pagaaaar")
        contcc=0
        while contcc==0:
-           resp=estadocc(data[num])
-           if(resp==False):
-               sumNum()
-           else:
-               contcc=1
+            resp=estadocc(data[num])
+            if(resp==False):
+                sumNum()
+            else:
+                contcc=1
+
+       if num>=len(data):
+            sys.exit(1)
                
        if num<len(data):
            if cont<3:
