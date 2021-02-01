@@ -15,45 +15,96 @@
 	
 	switch ($_GET["op"]){
 
+        case 'noti':
+            print_r($dead->enviarNoti());
+        break;
+
         case 'login':
 
             $obj = json_decode(file_get_contents('php://input'));
 
             if(!empty($obj->usuario)){
-                $rspta=$dead->login($obj->usuario,$obj->clave)->fetch_object();
-                if(!empty($rspta)){
 
-                    if((int)$rspta->credits >= 5){
-                        $gates=$dead->gates();
+                $estadoChk=$dead->estadoCheker()->fetch_object();
 
-                        while($row=$gates->fetch_object()){
-                            $resp[]=$row;
-                        }
-    
-                        if(!empty($resp)){
-                            $gates=$resp;
+                if((int)$estadoChk->estado==1){
+
+                    $rspta=$dead->login($obj->usuario,$obj->clave)->fetch_object();
+                    if(!empty($rspta)){
+
+                        if((int)$rspta->active==1){
+
+                            if((int)$rspta->ban==1){
+
+                                $resp=array("estado"=>"error",
+                                            "mensaje"=>$rspta->mensajeban);
+                                echo json_encode($resp);
+
+                            }else{
+                                if((int)$rspta->credits >= 5){
+
+
+                                    //#####
+                                    // $estadoUsuario=$dead->estadousuario($obj->usuario)->fetch_object();
+                                    // if(empty($estadoUsuario)){
+        
+                                        $gates=$dead->gates();
+        
+                                        while($row=$gates->fetch_object()){
+                                            $resp[]=$row;
+                                        }
+                    
+                                        if(!empty($resp)){
+                                            $gates=$resp;
+                                        }else{
+                                            $gates=[];
+                                        }
+                                        if(!empty($obj->token)){
+                                            $resp=$dead->updateIdNotification($obj->token,$obj->usuario);
+
+                                        }
+                                        $resp=array("estado"=>"ok",
+                                                    "usuario"=>$rspta,
+                                                    "gates"=>$gates,
+                                                    "mensaje"=>"Bienvenido");
+                                        echo json_encode($resp);
+                
+                                    // }else{
+                                    //     $resp=array("estado"=>"error",
+                                    //                 "mensaje"=>"Tienes corriendo un proceso en otro dispositivo");
+                                    //                 echo json_encode($resp);
+                                    // }
+        
+                                    //###
+                                }else{
+                                    $resp=array("estado"=>"error",
+                                            "mensaje"=>"Creditos insuficientes para ingresar al OLYMPUS");
+                                echo json_encode($resp);
+                                }
+
+                            }
                         }else{
-                            $gates=[];
+
+                            $resp=array("estado"=>"error",
+                            "mensaje"=>"Usuario inactivo");
+                echo json_encode($resp);
+
                         }
-    
-                        $resp=array("estado"=>"ok",
-                                    "usuario"=>$rspta,
-                                    "gates"=>$gates,
-                                    "mensaje"=>"Bienvenido");
-                        echo json_encode($resp);
+
+                        
+
+                        
+            
                     }else{
                         $resp=array("estado"=>"error",
-                                "mensaje"=>"Creditos insuficientes para ingresar al OLYMPUS");
-                    echo json_encode($resp);
-                    }
-
-                    
-        
+                                    "mensaje"=>"Error de usuario o clave");
+                        echo json_encode($resp);
+                    } 
                 }else{
                     $resp=array("estado"=>"error",
-                                "mensaje"=>"Error de usuario o clave");
+                    "mensaje"=>$estadoChk->mensaje);
                     echo json_encode($resp);
-                } 
+                }  
             }
             
         break;
@@ -106,7 +157,7 @@
 
                 $lives="";
                     while($row=$rsptalives->fetch_object()){
-                        $lives.=$row->cc."\n";
+                        $lives.=$row->cc." - ".$row->pais." - ".$row->gate."\n";
                     }
 
                 $rsptaDeads=$dead->selectCcsDead20($obj->usuario);
@@ -141,23 +192,29 @@
                 $credits=$dead->creditos($obj->usuario)->fetch_object();
 
                 $test="";
+                $numcc=0;
                     while($row=$rspta->fetch_object()){
                         $test.=$row->cc."\n";
+                        $numcc++;
                     }
                 
 
                 $rsptalives=$dead->selectCcsLive($obj->usuario,$obj->id);
 
                 $lives="";
+                $numlive=0;
                     while($row=$rsptalives->fetch_object()){
-                        $lives.=$row->cc."\n";
+                        $lives.=$row->cc." - ".$row->pais." - ".$row->gate."\n";
+                        $numlive++;
                     }
 
                 $rsptaDeads=$dead->selectCcsDead($obj->usuario,$obj->id);
 
                 $deads="";
+                $numdead=0;
                     while($row=$rsptaDeads->fetch_object()){
                         $deads.=$row->cc."\n";
+                        $numdead++;
                     }
 
                 if(!empty($rspta)){
@@ -165,7 +222,10 @@
                                 "test"=>$test,
                                 "lives"=>$lives,
                                 "deads"=>$deads,
-                                "credits"=>$credits->credits
+                                "credits"=>$credits->credits,
+                                "numcc"=>$numcc,
+                                "numdead"=>$numdead,
+                                "numlive"=>$numlive
                             );
                     echo json_encode($resp);
                 }else{
@@ -202,6 +262,10 @@
 
                             if($obj->gate==8){
                                 $result = shell_exec('python C:/xampp/htdocs/olympus/shopbob.py ' . escapeshellarg(json_encode($resp)));
+                            }
+
+                            if($obj->gate==11){
+                                $result = shell_exec('python C:/xampp/htdocs/olympus/Dionisio.py ' . escapeshellarg(json_encode($resp)));
                             }
 
                             

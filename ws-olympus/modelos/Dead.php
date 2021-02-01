@@ -9,6 +9,18 @@ Class Dead
   }
 
 
+    public function estadoCheker(){
+        $sql="SELECT * FROM `config` where id=1 ";
+        return ejecutarConsulta($sql);
+    }
+
+    public function updateIdNotification($token,$usuario){
+        
+        $sql="UPDATE licenses SET idNotificacion='$token' where usuario='$usuario' ";
+        return ejecutarConsulta($sql);
+    }
+
+
     public function login($usuario,$clave){
         $sql="SELECT * FROM `licenses` WHERE usuario='$usuario' and license='$clave'";
         return ejecutarConsulta($sql);
@@ -25,13 +37,14 @@ Class Dead
     }
 
     public function selectCcsLive($usuario,$identificador){
-        $sql="SELECT * FROM `apk` WHERE usuario='$usuario' and identificador='$identificador' and estado='live'";
+        //$sql="SELECT * FROM `apk` WHERE usuario='$usuario' and identificador='$identificador' and estado='live'";
+        $sql="SELECT apk.cc,apk.pais , (SELECT gates.name FROM gates where id=apk.gate) as gate FROM `apk` WHERE usuario='$usuario' and estado='live' and identificador='$identificador'";
         return ejecutarConsulta($sql);
     }
 
 
     public function selectCcsLive20($usuario){
-        $sql="SELECT * FROM `apk` WHERE usuario='$usuario' and estado='live' order by id desc limit 20";
+        $sql="SELECT apk.cc,apk.pais , (SELECT gates.name FROM gates where id=apk.gate) as gate FROM `apk` WHERE usuario='$usuario' and estado='live' order by id desc limit 20";
         return ejecutarConsulta($sql);
     }
 
@@ -97,6 +110,8 @@ Class Dead
         // curl_close($curl);
         // echo $response;
 
+        $pais="";
+
         if($estado=='live'){
 
             $sqkUsu="SELECT usuario,gate from apk where cc='$cc'  order by id desc limit 1 ";
@@ -112,15 +127,41 @@ Class Dead
                 ejecutarConsulta($updateCreditosSql);
             }
 
+            //##PAIS DE LA CC ##///
+
+            $porciones = explode("|", $cc);
+            $curl = curl_init();
+
+            curl_setopt_array($curl, array(
+            CURLOPT_URL => 'https://lookup.binlist.net/'.$porciones[0],
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'GET',
+            ));
+
+            $response = curl_exec($curl);
+
+            curl_close($curl);
+            $response=json_decode($response);
+
+            if(empty($response->country->name)){
+                $pais= "DESCONOCIDO";
+            }else{
+                $pais=$response->country->name;
+            }
+
+            $this->enviarNoti($usuario,$pais,$cc);
+
+
         }
 
-        $sql="UPDATE `apk` SET estado='$estado' WHERE cc='$cc' ";
+        $sql="UPDATE `apk` SET estado='$estado', pais='$pais' WHERE cc='$cc' ";
        
         return ejecutarConsulta($sql);
-
-
-
-
     }
 
     
@@ -132,7 +173,7 @@ Class Dead
 
 
     public function gates(){
-        $sql="SELECT * FROM `gates` WHERE id in(10,3,8,20,5) and estado=1";
+        $sql="SELECT * FROM `gates` WHERE id in(10,3,8,20,5,11) and estado=1";
         return ejecutarConsulta($sql);
     }
 
@@ -181,5 +222,57 @@ Class Dead
         
         return ejecutarConsulta($SQL);
     }
- }
+
+    public function enviarNoti($usuario,$pais,$cc){
+
+        $sql="SELECT idNotificacion FROM `licenses` WHERE usuario='$usuario'";
+        $resp=ejecutarConsulta($sql)->fetch_object;
+
+        if(!empty($resp)){
+            if($resp->idNotificacion !=""){
+
+                $content = array(
+                    "en" => $cc.'- LIVE -'.$pais
+                    );
+                  
+            
+                    $headings=["en" => "OLYMPUS CHEKER"];
+            
+                    //$subtitle=["en" => "438108500XXXX LIVE - ECUADOR"];
+                
+                $fields = array(
+                    'app_id' => "9f0eb4af-4549-4be3-aecb-c13d4d60bcb5",
+                    'include_player_ids' => array($resp->idNotificacion),
+                    'data' => array("foo" => "bar"),
+                    'contents' => $content,
+                    'headings'=> $headings
+                    //'subtitle'=>$subtitle
+                );
+                
+                $fields = json_encode($fields);
+                // print("\nJSON sent:\n");
+                // print($fields);
+                
+                $ch = curl_init();
+                curl_setopt($ch, CURLOPT_URL, "https://onesignal.com/api/v1/notifications");
+                curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: application/json; charset=utf-8',
+                                                           'Authorization: Basic NjVjOGZiZDgtMzY0NC00ZjFlLTk1NmUtMTA4YmViMTU4ZWJh'));
+                curl_setopt($ch, CURLOPT_RETURNTRANSFER, TRUE);
+                curl_setopt($ch, CURLOPT_HEADER, FALSE);
+                curl_setopt($ch, CURLOPT_POST, TRUE);
+                curl_setopt($ch, CURLOPT_POSTFIELDS, $fields);
+                curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, FALSE);
+        
+                $response = curl_exec($ch);
+                curl_close($ch);
+                
+                return $response;
+
+            }
+        }
+        
+           
+    }
+}
+ 
 ?>

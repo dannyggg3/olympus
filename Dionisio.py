@@ -224,9 +224,9 @@ def load():
 
         if (tiempoelemento_id(driver,"shipping:email")):
             send_keys_id(driver,"shipping:email",correo)
-            sleep(0.8)
+            sleep(2)
             send_keys_id(driver,"shipping:telephone","8005621465")
-            sleep(0.8)
+            sleep(2)
             send_keys_id(driver,"shipping:firstname","queso")
             sleep(0.8)
             send_keys_id(driver,"shipping:lastname","live")
