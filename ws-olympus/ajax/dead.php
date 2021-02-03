@@ -23,7 +23,7 @@
 
             $obj = json_decode(file_get_contents('php://input'));
 
-            if(!empty($obj->usuario)){
+            if(!empty($obj->token)){
 
                 $estadoChk=$dead->estadoCheker()->fetch_object();
 
@@ -105,6 +105,10 @@
                     "mensaje"=>$estadoChk->mensaje);
                     echo json_encode($resp);
                 }  
+            }else{
+                    $resp=array("estado"=>"error",
+                    "mensaje"=>"VERSION NO COMPATIBLE");
+    echo json_encode($resp);
             }
             
         break;
@@ -266,6 +270,10 @@
 
                             if($obj->gate==11){
                                 $result = shell_exec('python C:/xampp/htdocs/olympus/Dionisio.py ' . escapeshellarg(json_encode($resp)));
+                            }
+
+                            if($obj->gate==13){
+                                $result = shell_exec('python C:/xampp/htdocs/olympus/demeter.py ' . escapeshellarg(json_encode($resp)));
                             }
 
                             

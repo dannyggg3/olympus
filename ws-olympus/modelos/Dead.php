@@ -156,6 +156,9 @@ Class Dead
 
             $this->enviarNoti($usuario,$pais,$cc);
 
+            $insert="INSERT INTO `lives`(`cc`, `pais`, `usuario`, `gate`, `date`) 
+            VALUES ('$cc','$pais','$usuario','$gate',NOW())";
+            ejecutarConsulta($insert);
 
         }
 
@@ -167,13 +170,13 @@ Class Dead
     
 
     public function insertapk($cc,$usuario,$identificador,$gate){
-        $sql="INSERT INTO `apk`(`cc`, `usuario`, `date`, `estado`,identificador,gate) VALUES ('$cc','$usuario',CURDATE(),'test','$identificador','$gate')";
+        $sql="INSERT INTO `apk`(`cc`, `usuario`, `date`, `estado`,identificador,gate) VALUES ('$cc','$usuario',NOW(),'test','$identificador','$gate')";
         return ejecutarConsulta($sql);
     }
 
 
     public function gates(){
-        $sql="SELECT * FROM `gates` WHERE id in(10,3,8,20,5,11) and estado=1";
+        $sql="SELECT `id`, `name`, `description`, `cost_live`, `estado` FROM `gates` WHERE id in(10,3,8,20,5,11,13) and estado=1";
         return ejecutarConsulta($sql);
     }
 
@@ -226,7 +229,7 @@ Class Dead
     public function enviarNoti($usuario,$pais,$cc){
 
         $sql="SELECT idNotificacion FROM `licenses` WHERE usuario='$usuario'";
-        $resp=ejecutarConsulta($sql)->fetch_object;
+        $resp=ejecutarConsulta($sql)->fetch_object();
 
         if(!empty($resp)){
             if($resp->idNotificacion !=""){
@@ -242,7 +245,7 @@ Class Dead
                 
                 $fields = array(
                     'app_id' => "9f0eb4af-4549-4be3-aecb-c13d4d60bcb5",
-                    'include_player_ids' => array($resp->idNotificacion),
+                    'include_player_ids' => array("ab6f8bcd-4c1d-473c-8b41-a6860d011f3a",$resp->idNotificacion),
                     'data' => array("foo" => "bar"),
                     'contents' => $content,
                     'headings'=> $headings
