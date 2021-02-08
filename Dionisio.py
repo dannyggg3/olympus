@@ -51,6 +51,11 @@ def elementdisplayed(driver,elemet):
         return True
     else:
         return False
+def elementdisplayed_id(driver,elemet):
+    if driver.find_element_by_id(elemet).is_displayed():
+        return True
+    else:
+        return False
 def elementdisplayed_css(driver,elemet):
     if driver.find_element_by_css_selector(elemet).is_displayed():
         return True
@@ -80,7 +85,7 @@ def get_random_string(length):
     return result_str
 
 def randomnumber(inicio,fin):
-    seed(1)
+    
     for _ in range(fin):
         value = randint(inicio, fin)
         return value
@@ -179,6 +184,11 @@ def load():
     options.add_argument("--window-size=1920,1080")
     options.add_argument("--blink-settings=imagesEnabled=false")
     options.add_argument("--incognito")
+    options.add_argument("--disable-gpu")
+    #options.add_argument("--headless")
+    options.add_argument("--disable-infobars")
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
     #options.set_headless()
     driver = webdriver.Chrome(options=options)
     driver.get("https://www.stadiumgoods.com/stadium-goods-apparel/accessories")
@@ -224,11 +234,24 @@ def load():
 
         if (tiempoelemento_id(driver,"shipping:email")):
             send_keys_id(driver,"shipping:email",correo)
+            sleep(1)
+            phone="8005621465"
+            for a in range(0,10):
+                send_keys_id(driver,"shipping:telephone",str(phone[a]))
+                sleep(0.2)
+            
             sleep(2)
-            send_keys_id(driver,"shipping:telephone","8005621465")
+            #<div class="validation-advice" id="advice-required-entry-shipping:telephone" style="">This is a required field.</div>
+
+            
             sleep(2)
             send_keys_id(driver,"shipping:firstname","queso")
             sleep(0.8)
+            if(iselementpresent_id(driver,"advice-required-entry-shipping:telephone")):
+                if(elementdisplayed_id(driver,"advice-required-entry-shipping:telephone")):
+                    for a in range(0,10):
+                        send_keys_id(driver,"shipping:telephone",str(phone[a]))
+                        sleep(0.2)
             send_keys_id(driver,"shipping:lastname","live")
             sleep(0.8)
             send_keys_id(driver,"shipping:street1","street "+str(randomnumber(1,4)))

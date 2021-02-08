@@ -83,7 +83,7 @@ def get_random_string(length):
     return result_str
 
 def randomnumber(inicio,fin):
-    seed(1)
+    
     for _ in range(fin):
         value = randint(inicio, fin)
         return value
