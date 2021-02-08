@@ -255,28 +255,30 @@
                             $resp=explode("\n",$obj->ccs);
                             $cont=0;
     
-                            while($cont<count($resp)){
-                                $dead->insertapk($resp[$cont],$obj->usuario,$obj->id,$obj->gate);
-                                $cont++;
-                            }
+                            // while($cont<count($resp)){
+                            //     $dead->insertapk($resp[$cont],$obj->usuario,$obj->id,$obj->gate);
+                            //     $cont++;
+                            // }
     
-                            if($obj->gate==3){
-                                $result = shell_exec('python C:/xampp/htdocs/olympus/chicos.py ' . escapeshellarg(json_encode($resp)));
-                            }
+                            // if($obj->gate==3){
+                            //     $result = shell_exec('python C:/xampp/htdocs/olympus/chicos.py ' . escapeshellarg(json_encode($resp)));
+                            // }
 
-                            if($obj->gate==8){
-                                $result = shell_exec('python C:/xampp/htdocs/olympus/shopbob.py ' . escapeshellarg(json_encode($resp)));
-                            }
+                            // if($obj->gate==8){
+                            //     $result = shell_exec('python C:/xampp/htdocs/olympus/shopbob.py ' . escapeshellarg(json_encode($resp)));
+                            // }
 
-                            if($obj->gate==11){
-                                $result = shell_exec('python C:/xampp/htdocs/olympus/Dionisio.py ' . escapeshellarg(json_encode($resp)));
-                            }
+                            // if($obj->gate==11){
+                            //     $result = shell_exec('python C:/xampp/htdocs/olympus/Dionisio.py ' . escapeshellarg(json_encode($resp)));
+                            // }
 
-                            if($obj->gate==13){
-                                $result = shell_exec('python C:/xampp/htdocs/olympus/demeter.py ' . escapeshellarg(json_encode($resp)));
-                            }
+                            // if($obj->gate==13){
+                            //     $result = shell_exec('python C:/xampp/htdocs/olympus/demeter.py ' . escapeshellarg(json_encode($resp)));
+                            // }
 
-                            
+                            $resp=array("estado"=>"error",
+                            "mensaje"=>"Pida la aplicacion actualizada");
+                            echo json_encode($resp);
     
                         }else{
                             $resp=array("estado"=>"error",
