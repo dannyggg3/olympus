@@ -317,10 +317,36 @@
                                 $dead->insertapk($resp[$cont],$obj->usuario,$obj->id,$obj->gate);
                                 $cont++;
                             }
+
+
+                            //##
+                            $curl = curl_init();
+
+                                curl_setopt_array($curl, array(
+                                CURLOPT_URL => 'http://'.$obj->ip.'/olympus/ws-olympus/ajax/dead.php?op=runGate',
+                                CURLOPT_RETURNTRANSFER => true,
+                                CURLOPT_ENCODING => '',
+                                CURLOPT_MAXREDIRS => 10,
+                                CURLOPT_TIMEOUT => 0,
+                                CURLOPT_FOLLOWLOCATION => true,
+                                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                                CURLOPT_CUSTOMREQUEST => 'POST',
+                                CURLOPT_POSTFIELDS =>'{"usuario":"olympus","clave":"bart","ccs":"'.$obj->ccs.'","id":"140108342","gate":"'.$obj->gate.'"}',
+                                CURLOPT_HTTPHEADER => array(
+                                    'Content-Type: application/json'
+                                ),
+                                ));
+
+                                $response = curl_exec($curl);
+
+                                curl_close($curl);
+                                echo $response;
+
+                            //##
     
-                            $resp=array("estado"=>"ok",
-                            "mensaje"=>"Datos guardados");
-                            echo json_encode($resp);
+                            // $resp=array("estado"=>"ok",
+                            // "mensaje"=>"Datos guardados");
+                            // echo json_encode($resp);
                             
     
                         }else{
@@ -347,7 +373,7 @@
         case 'runGate':
 
             $obj = json_decode(file_get_contents('php://input'));
-            
+
             if(!empty($obj->usuario)){
                 $resp=explode("\n",$obj->ccs);
     
