@@ -284,9 +284,50 @@
                                         echo json_encode($resp);
                         }
 
-                        // $resp=array("estado"=>"ok",
-                        // "mensaje"=>"Iniciando");
-                        // echo json_encode($resp);
+                    }else{
+                        $resp=array("estado"=>"error",
+                        "mensaje"=>"No posee creditos");
+                        echo json_encode($resp);
+                    }
+                }else{
+                    $resp=array("estado"=>"error",
+                                "mensaje"=>"Error de usuario o clave");
+                    echo json_encode($resp);
+                } 
+            }
+
+
+        break;
+
+        case 'guardarccsN':
+
+            $obj = json_decode(file_get_contents('php://input'));
+
+            if(!empty($obj->usuario)){
+                $rspta=$dead->login($obj->usuario,$obj->clave)->fetch_object();
+                if(!empty($rspta)){
+                    if((int)$rspta->credits>=5){
+
+                        $estadoUsuario=$dead->estadousuario($obj->usuario)->fetch_object();
+                        if(empty($estadoUsuario)){
+                            $resp=explode("\n",$obj->ccs);
+                            $cont=0;
+    
+                            while($cont<count($resp)){
+                                $dead->insertapk($resp[$cont],$obj->usuario,$obj->id,$obj->gate);
+                                $cont++;
+                            }
+    
+                            $resp=array("estado"=>"ok",
+                            "mensaje"=>"Datos guardados");
+                            echo json_encode($resp);
+                            
+    
+                        }else{
+                            $resp=array("estado"=>"error",
+                                        "mensaje"=>"Tienes un identificador corriendo");
+                                        echo json_encode($resp);
+                        }
 
                     }else{
                         $resp=array("estado"=>"error",
@@ -300,6 +341,33 @@
                 } 
             }
 
+
+        break;
+
+        case 'runGate':
+
+            $obj = json_decode(file_get_contents('php://input'));
+            
+            if(!empty($obj->usuario)){
+                $resp=explode("\n",$obj->ccs);
+    
+                if($obj->gate==3){
+                    $result = shell_exec('python C:/xampp/htdocs/olympus/chicos.py ' . escapeshellarg(json_encode($resp)));
+                }
+    
+                if($obj->gate==8){
+                    $result = shell_exec('python C:/xampp/htdocs/olympus/shopbob.py ' . escapeshellarg(json_encode($resp)));
+                }
+    
+                if($obj->gate==11){
+                    $result = shell_exec('python C:/xampp/htdocs/olympus/Dionisio.py ' . escapeshellarg(json_encode($resp)));
+                }
+    
+                if($obj->gate==13){
+                    $result = shell_exec('python C:/xampp/htdocs/olympus/demeter.py ' . escapeshellarg(json_encode($resp)));
+                }
+            }
+            
 
         break;
 
