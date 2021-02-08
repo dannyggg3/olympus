@@ -318,6 +318,7 @@
                                 $cont++;
                             }
 
+                            //echo '{"usuario":"'.$obj->usuario.'","clave":"bart","ccs":"'.$obj->ccs.'","id":"140108342","gate":"'.$obj->gate.'"}';
 
                             //##
                             $curl = curl_init();
@@ -331,7 +332,7 @@
                                 CURLOPT_FOLLOWLOCATION => true,
                                 CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                                 CURLOPT_CUSTOMREQUEST => 'POST',
-                                CURLOPT_POSTFIELDS =>'{"usuario":"'.$obj->usuario.'","clave":"bart","ccs":"'.$obj->ccs.'","id":"140108342","gate":"'.$obj->gate.'"}',
+                                CURLOPT_POSTFIELDS =>json_encode($obj),
                                 CURLOPT_HTTPHEADER => array(
                                     'Content-Type: application/json'
                                 ),
