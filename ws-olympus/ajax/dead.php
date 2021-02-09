@@ -387,6 +387,10 @@
                 if($obj->gate==8){
                     $result = shell_exec('python C:/xampp/htdocs/olympus/shopbob.py ' . escapeshellarg(json_encode($resp)));
                 }
+
+                if($obj->gate==9){
+                    $result = shell_exec('python C:/xampp/htdocs/olympus/apollo.py ' . escapeshellarg(json_encode($resp)));
+                }
     
                 if($obj->gate==11){
                     $result = shell_exec('python C:/xampp/htdocs/olympus/Dionisio.py ' . escapeshellarg(json_encode($resp)));
