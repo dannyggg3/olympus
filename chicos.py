@@ -271,7 +271,7 @@ def pagar(driver):
                else:
                    restart(driver)
 
-               sleep(0.3)
+               sleep(6)
 
                if confirmar(driver):
                    updatecc(data[num],"live")
@@ -300,10 +300,7 @@ def confirmar(driver):
 
     while estado=="":
         if tiempo<30:
-            if iselementpresent(driver,"//*[@id='header-main-wrap']/div[3]/div/div/div/div"):
-                if elementdisplayed(driver,"//*[@id='header-main-wrap']/div[3]/div/div/div/div"):
-                    if driver.find_element_by_xpath("//*[@id='header-main-wrap']/div[3]/div/div/div/div").text != "" :
-                        estado = "dead";
+
             if iselementpresent(driver,"//*[@id='skip-nav']/div/div/div/div[1]/div/div/p[1]"):
                 if elementdisplayed(driver,"//*[@id='skip-nav']/div/div/div/div[1]/div/div/p[1]"):
                     if driver.find_element_by_xpath("//*[@id='skip-nav']/div/div/div/div[1]/div/div/p[1]").text != "" :
@@ -313,6 +310,12 @@ def confirmar(driver):
                 if elementdisplayed(driver,"//*[@id='extole-js-panel-email']/form/div[1]/div[1]/div/ul/li[1]/span"):
                     if driver.find_element_by_xpath("//*[@id='extole-js-panel-email']/form/div[1]/div[1]/div/ul/li[1]/span").text != "" :
                         estado = "live";
+                        
+            if iselementpresent(driver,"//*[@id='checkout-commit-order']/div/div/form/div[2]/div[2]/button"):
+                if elementdisplayed(driver,"//*[@id='checkout-commit-order']/div/div/form/div[2]/div[2]/button"):
+                    estado = "dead"
+
+            
             
         else:
             estado = "error";
