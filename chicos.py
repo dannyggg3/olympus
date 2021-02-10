@@ -14,6 +14,17 @@ from time import sleep
 from captche import estadocc
 from captche import updatecc
 import sys, json, time
+from faker import Faker
+
+fake = Faker(['en-US', 'en_US', 'en_US', 'en-US'])
+first_name=fake.first_name()
+last_name=fake.last_name()
+city=fake.city()
+street_address=fake.street_address()
+state=fake.state()
+zipcode=fake.zipcode()
+phone_number=fake.phone_number()
+correo=fake.email()
 
 global data
 num=0
@@ -57,6 +68,12 @@ def iselementpresent_id(driver,by):
 
 def elementdisplayed(driver,elemet):
     if driver.find_element_by_xpath(elemet).is_displayed():
+        return True
+    else:
+        return False
+
+def elementdisplayed_id(driver,elemet):
+    if driver.find_element_by_id(elemet).is_displayed():
         return True
     else:
         return False
@@ -113,12 +130,12 @@ def load():
     options.add_argument("--window-size=1920,1080")
     options.add_argument("--blink-settings=imagesEnabled=false")
     options.add_argument("--incognito")
-    options.set_headless()
+    #options.set_headless()
     driver = webdriver.Chrome(options=options)
     driver.get("https://www.chicos.com/store/category/jewelry+sale+starting+at+6+99/cat17469286/?sortOrder=lowToHigh")
-    sleep(1)
-    correo="joseffernandez3"+get_random_string(5)+"@gmail.com"
-    clave=get_random_string(10)
+    sleep(3)
+    #correo="joseffernandez3"+get_random_string(5)+"@gmail.com"
+    #clave=get_random_string(10)
 
     try:
         ##PAIS DIFERENTE A ESTDOS UNIDOS
@@ -135,9 +152,14 @@ def load():
                 sleep(0.5);
                 click_xpath(driver,"//*[@id='localizationPrefSave']/div[3]/input[5]")
                 sleep(0.5);
+
+           
+        if(iselementpresent_id(driver,"autoRegister-modal")):
+            if(elementdisplayed_id(driver,"autoRegister-modal")):
+                driver.execute_script("document.querySelector('#autoRegister-modal > div.modal-dialog > div > button').click()")
         
-        sleep(0.3);
-        producto = "//*[@id='product-" + str(randomnumber(1, 36)) + "']/article/div[1]/a[1]";
+        sleep(2);
+        producto = "//*[@id='product-" + str(randomnumber(1, 17)) + "']/article/div[1]/a[1]";
         ##SELECCIONAR PRODUCTO
         if iselementpresent(driver,producto):
             pro = driver.find_element_by_xpath(producto).get_attribute("href");
@@ -180,8 +202,8 @@ def load():
         sleep(0.3)
 
         if tiempoelemento(driver,"//*[@id='shipping-first-name']"):
-            send_keys_xpath(driver,"//*[@id='shipping-first-name']","JUAN")
-            send_keys_xpath(driver,"//*[@id='shipping-last-name']","REYES")
+            send_keys_xpath(driver,"//*[@id='shipping-first-name']",first_name)
+            send_keys_xpath(driver,"//*[@id='shipping-last-name']",last_name)
             send_keys_xpath(driver,"//*[@id='shipping-email']",correo)
             send_keys_xpath(driver,"//*[@id='shipping-phoneNumber']","21345698"+str(randomnumber(1,9))+str(randomnumber(1,9)))
             sleep(0.3)
@@ -338,7 +360,7 @@ def confirmar(driver):
 
 try:
     data = (sys.argv[1])
-    #data="[ 4168328963301630|01|2024|283 , 5523140001001057|01|2024|644 , 5111380100767442|06|2022|502 ]"
+    #data="[ 5422582004608580|05|2025|166 , 5523140001001057|01|2024|644 , 5111380100767442|06|2022|502 ]"
    
 except:
     print ('ERROR')
