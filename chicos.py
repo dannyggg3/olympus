@@ -130,7 +130,7 @@ def load():
     options.add_argument("--window-size=1920,1080")
     options.add_argument("--blink-settings=imagesEnabled=false")
     options.add_argument("--incognito")
-    #options.set_headless()
+    options.set_headless()
     driver = webdriver.Chrome(options=options)
     driver.get("https://www.chicos.com/store/category/jewelry+sale+starting+at+6+99/cat17469286/?sortOrder=lowToHigh")
     sleep(3)
