@@ -96,6 +96,11 @@ def elementdisplayed(driver,elemet):
         return True
     else:
         return False
+def elementdisplayed_id(driver,elemet):
+    if driver.find_element_by_id(elemet).is_displayed():
+        return True
+    else:
+        return False
 def elementdisplayed_css(driver,elemet):
     if driver.find_element_by_css_selector(elemet).is_displayed():
         return True
@@ -407,7 +412,7 @@ def load():
     options.add_argument("--window-size=1920,1080")
     options.add_argument("--blink-settings=imagesEnabled=false")
     options.add_argument("--incognito")
-    options.set_headless()
+    #options.set_headless()
     driver = webdriver.Chrome(options=options)
     driver.get("https://www.shopbop.com/jewelry-accessories/br/v=1/13539.htm")
     sleep(1)
@@ -429,12 +434,32 @@ def load():
         else:
             restart(driver)
 
-            
         
-        sleep(0.3);
-        producto = str(randomnumber(1, 20));
+        if(iselementpresent_id(driver,"esw-modal-close")):
+            if(elementdisplayed_id(driver,"esw-modal-close")):
+                driver.execute_script("document.querySelector('#esw-modal-close').click()")
+                sleep(2)
+
+        sleep(2)
+
+
+        if(iselementpresent_id(driver,"esw-modal-close")):
+            if(elementdisplayed_id(driver,"esw-modal-close")):
+                driver.execute_script("document.querySelector('#esw-modal-close').click()")
+                sleep(2)
+        
+        sleep(0.3)
+        producto = str(randomnumber(1, 20))
         print("producto "+producto)
+
         if(tiempoelemento(driver,"/html/body/div[12]/div[1]/div[2]/div[3]/ul/li[" + producto + "]/div/a")):
+            sleep(2)
+        
+            if(iselementpresent_id(driver,"esw-modal-close")):
+                if(elementdisplayed_id(driver,"esw-modal-close")):
+                    driver.execute_script("document.querySelector('#esw-modal-close').click()")
+                    sleep(2)
+            
             click_xpath(driver,"/html/body/div[12]/div[1]/div[2]/div[3]/ul/li[" + producto + "]/div/a")
         else:
             restart(driver)
