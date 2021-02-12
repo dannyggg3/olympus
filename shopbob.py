@@ -112,12 +112,38 @@ def tiempoelemento(driver,by):
     elemento=""
     tiempo=0
     while elemento=="":
+
         if tiempo<=30:
             if iselementpresent(driver,by):
                 if driver.find_element_by_xpath(by).is_displayed():
                     elemento="ok"
         else:
             elemento="Error"
+            
+        tiempo=tiempo+1
+    
+    if elemento!="Error":
+        return True
+    else:
+        return False
+
+def tiempoelemento_shop(driver,by):
+    elemento=""
+    tiempo=0
+    while elemento=="":
+        try:
+            driver.execute_script("document.querySelector('#email-signup-widget-container').remove();")
+            sleep(0.2)
+        except Exception:
+            print("restart")
+
+        if tiempo<=30:
+            if iselementpresent(driver,by):
+                if driver.find_element_by_xpath(by).is_displayed():
+                    elemento="ok"
+        else:
+            elemento="Error"
+            
         tiempo=tiempo+1
     
     if elemento!="Error":
@@ -415,59 +441,49 @@ def load():
     #options.set_headless()
     driver = webdriver.Chrome(options=options)
     driver.get("https://www.shopbop.com/jewelry-accessories/br/v=1/13539.htm")
-    sleep(1)
+    sleep(5)
+    try:
+        driver.execute_script("document.querySelector('#email-signup-widget-container').remove();")
+        sleep(0.2)
+    except Exception:
+        print("restart")
+    
     #correo="joseffernandez3"+get_random_string(5)+"@gmail.com"
     clave=get_random_string(10)
     
 
     try:
-        ##PAIS DIFERENTE A ESTDOS UNIDOS
-        if iselementpresent_id(driver,"esw-no-thanks"):
-            sleep(3)
-            click_id(driver,"esw-no-thanks")
         
-        if(tiempoelemento_id(driver,"siteContainer")):
-            sleep(1)
-            click_xpath(driver,"/html/body/div[12]/div[1]/div[2]/form/div/div[2]/div[1]")
-            sleep(1.5)
-            click_xpath(driver,"/html/body/div[12]/div[1]/div[2]/form/div/div[2]/div[2]/div/div[2]")
-        else:
-            restart(driver)
 
-        
-        if(iselementpresent_id(driver,"esw-modal-close")):
-            if(elementdisplayed_id(driver,"esw-modal-close")):
-                driver.execute_script("document.querySelector('#esw-modal-close').click()")
-                sleep(2)
+        try:
 
-        sleep(2)
-
-
-        if(iselementpresent_id(driver,"esw-modal-close")):
-            if(elementdisplayed_id(driver,"esw-modal-close")):
-                driver.execute_script("document.querySelector('#esw-modal-close').click()")
-                sleep(2)
-        
-        sleep(0.3)
-        producto = str(randomnumber(1, 20))
-        print("producto "+producto)
-
-        if(tiempoelemento(driver,"/html/body/div[12]/div[1]/div[2]/div[3]/ul/li[" + producto + "]/div/a")):
+            driver.execute_script("document.querySelector('#email-signup-widget-container').remove();")
             sleep(2)
+        except Exception:
+            print("restart")
+
         
-            if(iselementpresent_id(driver,"esw-modal-close")):
-                if(elementdisplayed_id(driver,"esw-modal-close")):
-                    driver.execute_script("document.querySelector('#esw-modal-close').click()")
-                    sleep(2)
-            
+        sleep(1)
+        producto = str(randomnumber(1, 20))
+        try:
+            driver.execute_script("document.querySelector('#email-signup-widget-container').remove();")
+            sleep(2)
+        except Exception:
+            print("restart")
+        
+
+        if(tiempoelemento_shop(driver,"/html/body/div[12]/div[1]/div[2]/div[3]/ul/li[" + producto + "]/div/a")):
+
             click_xpath(driver,"/html/body/div[12]/div[1]/div[2]/div[3]/ul/li[" + producto + "]/div/a")
+            sleep(1)
+            if(tiempoelemento(driver,"//*[@id='sizeList']/div")):
+                selectproducto(driver)
+            else:
+                restart(driver)
         else:
             restart(driver)
 
-        if(tiempoelemento(driver,"//*[@id='sizeList']/div")):
-            selectproducto(driver)
-        else:
-            restart(driver)
+        
   
     except Exception as ex:
         #print(str(ex))
