@@ -152,6 +152,8 @@ def tiempoelemento_id(driver,by):
 
 def restart(driver):
      global cont
+     global correo
+     correo=fake.email()
      cont=1
      driver.close()
      driver.quit()
