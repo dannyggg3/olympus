@@ -403,6 +403,9 @@
                 if($obj->gate==13){
                     $result = shell_exec('python C:/xampp/htdocs/olympus/demeter.py ' . escapeshellarg(json_encode($resp)));
                 }
+                if($obj->gate==18){
+                    $result = shell_exec('python C:/xampp/htdocs/olympus/semana.py ' . escapeshellarg(json_encode($resp)));
+                }
             }
             
 

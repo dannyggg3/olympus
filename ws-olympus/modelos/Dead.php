@@ -176,7 +176,7 @@ Class Dead
 
 
     public function gates(){
-        $sql="SELECT `id`, `name`, `description`, `cost_live`, `estado`, ip FROM `gates` WHERE id in(10,3,8,20,5,11,13,9) and estado=1";
+        $sql="SELECT `id`, `name`, `description`, `cost_live`, `estado`, ip FROM `gates` WHERE id in(10,3,8,20,5,11,13,9,18) and estado=1";
         return ejecutarConsulta($sql);
     }
 
