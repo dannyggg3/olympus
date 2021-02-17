@@ -71,7 +71,7 @@ Class Dead
 
         $sqlCRedits="SELECT credits from licenses where usuario='$usuario'";
         $resp=ejecutarConsulta($sqlCRedits)->fetch_object();
-        if((int)$resp->credits >= 5){
+        if((int)$resp->credits >= 10){
         $sql="SELECT * FROM `apk` WHERE cc='$cc' and estado='test' ";
         return ejecutarConsulta($sql);
         }else{

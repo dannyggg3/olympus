@@ -41,7 +41,7 @@
                                 echo json_encode($resp);
 
                             }else{
-                                if((int)$rspta->credits >= 5){
+                                if((int)$rspta->credits >= 10){
 
 
                                     //#####
@@ -248,7 +248,7 @@
             if(!empty($obj->usuario)){
                 $rspta=$dead->login($obj->usuario,$obj->clave)->fetch_object();
                 if(!empty($rspta)){
-                    if((int)$rspta->credits>=5){
+                    if((int)$rspta->credits>=10){
 
                         $estadoUsuario=$dead->estadousuario($obj->usuario)->fetch_object();
                         if(empty($estadoUsuario)){
@@ -308,7 +308,7 @@
             if(!empty($obj->usuario)){
                 $rspta=$dead->login($obj->usuario,$obj->clave)->fetch_object();
                 if(!empty($rspta)){
-                    if((int)$rspta->credits>=5){
+                    if((int)$rspta->credits>=10){
 
                         $estadoUsuario=$dead->estadousuario($obj->usuario)->fetch_object();
                         if(empty($estadoUsuario)){
