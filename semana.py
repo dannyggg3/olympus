@@ -199,8 +199,8 @@ def load():
     clave=get_random_string(10)
 
     try:
-        if(tiempoelemento_id(driver,"paySelection")):
-            click_id(driver,"paySelection")
+        if(tiempoelemento(driver,"//*[@id='fusion-app']/div/main/div/div[1]/div[3]/div/div[1]/div[1]/div[3]/div/a")):
+            click_xpath(driver,"//*[@id='fusion-app']/div/main/div/div[1]/div[3]/div/div[1]/div[1]/div[3]/div/a")
             sleep(2)
             if(tiempoelemento(driver,"//*[@id='contenedorModal']/input[1]")):
                 send_keys_xpath(driver,"//*[@id='contenedorModal']/input[1]",first_name+" "+last_name)
@@ -216,8 +216,8 @@ def load():
                     sleep(2)
                     driver.switch_to.window(driver.window_handles[1])
                     sleep(1)
-                    if(tiempoelemento(driver,"//*[@id='paySelection']")):
-                        click_id(driver,"paySelection")
+                    if(tiempoelemento(driver,"//*[@id='fusion-app']/div/main/div/div[1]/div[3]/div/div[1]/div[1]/div[3]/div/a")):
+                        click_xpath(driver,"//*[@id='fusion-app']/div/main/div/div[1]/div[3]/div/div[1]/div[1]/div[3]/div/a")
                         sleep(2)
                         if(tiempoelemento(driver,"//*[@id='fusion-app']/div/main/div/div[2]/div[3]/div[1]/div[1]/div/div/div[1]/div[2]/div/input")):
                             send_keys_xpath(driver,"//*[@id='fusion-app']/div/main/div/div[2]/div[3]/div[1]/div[1]/div/div/div[1]/div[2]/div/input","318770"+str(randomnumber(1111,9999)))
