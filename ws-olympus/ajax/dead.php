@@ -316,7 +316,10 @@
                             $cont=0;
     
                             while($cont<count($resp)){
-                                $dead->insertapk($resp[$cont],$obj->usuario,$obj->id,$obj->gate);
+                                if($resp[$cont]!=""){
+                                    $dead->insertapk($resp[$cont],$obj->usuario,$obj->id,$obj->gate);
+                                }
+                                
                                 $cont++;
                             }
 

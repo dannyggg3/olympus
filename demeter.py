@@ -258,7 +258,7 @@ def load():
                 else:
                     restart(driver)
                 sleep(0.5)
-                if(tiempoelemento(driver,"/html/body/div[2]/div[1]/div/div[2]/div/section/div[2]/div[1]/div[3]/div/div[2]/div/div/div[3]/div/div[2]/div/div/div[3]/div[1]/div/iframe")):
+                if(tiempoelemento(driver,"/html/body/div[2]/div[1]/div/div[2]/section/div[2]/div[1]/div[3]/div/div[2]/div/div/div[3]/div/div[2]/div/div/div[3]/div[1]/div/iframe")):
                     pagar(driver)
                 else:
                     restart(driver)
@@ -297,9 +297,9 @@ def pagar(driver):
                ccv=datos[3]
                driver.refresh()
                sleep(3)
-
-               if(tiempoelemento(driver,"/html/body/div[2]/div[1]/div/div[2]/div/section/div[2]/div[1]/div[3]/div/div[2]/div/div/div[3]/div/div[2]/div/div/div[3]/div[1]/div/iframe")):
-                   driver.switch_to.frame(driver.find_element_by_xpath("/html/body/div[2]/div[1]/div/div[2]/div/section/div[2]/div[1]/div[3]/div/div[2]/div/div/div[3]/div/div[2]/div/div/div[3]/div[1]/div/iframe"))
+                                        
+               if(tiempoelemento(driver,"/html/body/div[2]/div[1]/div/div[2]/section/div[2]/div[1]/div[3]/div/div[2]/div/div/div[3]/div/div[2]/div/div/div[3]/div[1]/div/iframe")):
+                   driver.switch_to.frame(driver.find_element_by_xpath("/html/body/div[2]/div[1]/div/div[2]/section/div[2]/div[1]/div[3]/div/div[2]/div/div/div[3]/div/div[2]/div/div/div[3]/div[1]/div/iframe"))
                    sleep(1)
                    if(iselementpresent_name(driver,"credit-card-number")):
                        send_keys_name(driver,"credit-card-number",cc)

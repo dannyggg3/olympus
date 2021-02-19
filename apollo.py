@@ -231,8 +231,15 @@ def load():
         if(iselementpresent_id(driver,"ltkpopup-content")):
             driver.execute_script("document.querySelector('#ltkpopup-close-button > a').click();")
             sleep(0.3)
-        
-        producto="/html/body/div[3]/div/div[1]/section[2]/div[2]/div[4]/ul/li[" + str(randomnumber(1, 48)) + "]/div/div[1]/a"
+                  
+        if(iselementpresent(driver,"/html/body/div[2]/div/div[1]/section[2]/div[2]/div[4]/ul/li[1]/div/div[1]/a")):
+            producto="/html/body/div[3]/div/div[1]/section[2]/div[2]/div[4]/ul/li[" + str(randomnumber(1, 48)) + "]/div/div[1]/a"
+
+        if(iselementpresent(driver,"/html/body/div[2]/div/div[1]/section[2]/div[2]/div[4]/ul/li[1]/div/div[1]/a")):
+
+            producto="/html/body/div[2]/div/div[1]/section[2]/div[2]/div[4]/ul/li[" + str(randomnumber(1, 48)) + "]/div/div[1]/a"
+
+        #producto="/html/body/div[3]/div/div[1]/section[2]/div[2]/div[4]/ul/li[" + str(randomnumber(1, 48)) + "]/div/div[1]/a"
 
         if(tiempoelemento(driver,producto)):
             pro=driver.find_element_by_xpath(producto).get_attribute("href")
@@ -548,7 +555,7 @@ def confirmar(driver):
 
 try:
     data = (sys.argv[1])
-    #data="[ 4838430002463114|02|2023|536 , 5154515271946428|08|2022|350 , 5154515271944118|08|2022|885 ]"
+    #data="[ 5103080000622156|04|2023|868 , 5154515271946428|08|2022|350 , 5154515271944118|08|2022|885 ]"
    
 
 except:
