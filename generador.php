@@ -17,6 +17,7 @@ $var = shell_exec('python C:/xampp/htdocs/olympus/generador.py ' . escapeshellar
 
 $result=array("datos"=>$var);
 
+
 // echo json_encode($result);
 
 echo json_encode($result);

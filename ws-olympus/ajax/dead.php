@@ -313,6 +313,7 @@
                         $estadoUsuario=$dead->estadousuario($obj->usuario)->fetch_object();
                         if(empty($estadoUsuario)){
                             $resp=explode("\n",$obj->ccs);
+                            $resp=array_unique($resp);
                             $cont=0;
     
                             while($cont<count($resp)){
