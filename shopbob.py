@@ -372,6 +372,7 @@ def datosfake(driver):
     
 
 def selectproducto(driver):
+
     try:
         sleep(2)
         if(iselementpresent(driver,"//*[@id='sizeList']/div")):
@@ -385,6 +386,7 @@ def selectproducto(driver):
             sleep(1)
             click_xpath(driver,"/html[1]/body[1]/div[12]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[3]/div[3]/button[1]/span[1]")
         else:
+
             restart(driver)
         
         sleep(3)
@@ -438,9 +440,20 @@ def load():
     options.add_argument("--window-size=1920,1080")
     options.add_argument("--blink-settings=imagesEnabled=false")
     options.add_argument("--incognito")
+    options.add_argument("--disable-gpu")
+    #options.add_argument("--headless")
+    options.add_argument("--disable-infobars")
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
     #options.set_headless()
     driver = webdriver.Chrome(options=options)
     driver.get("https://www.shopbop.com/jewelry-accessories/br/v=1/13539.htm")
+    sleep(5)
+    try:
+        driver.execute_script("document.querySelector('#email-signup-widget-container').remove();")
+        sleep(2)
+    except Exception:
+        print("restart")
     sleep(5)
     try:
         driver.execute_script("document.querySelector('#email-signup-widget-container').remove();")
@@ -450,6 +463,15 @@ def load():
     
     #correo="joseffernandez3"+get_random_string(5)+"@gmail.com"
     clave=get_random_string(10)
+
+    try:
+        driver.execute_script("document.querySelector('#sortBySelect').click();")
+        sleep(2)
+        click_id(driver,"sortBy.price")
+        sleep(2)
+
+    except Exception:
+        print("restart")
     
 
     try:
@@ -482,9 +504,6 @@ def load():
                 restart(driver)
         else:
             restart(driver)
-
-        
-  
     except Exception as ex:
         #print(str(ex))
         restart(driver)
@@ -579,6 +598,7 @@ def confirmar(driver):
                 restart(driver)
             sleep(1)
             if(tiempoelemento_id(driver,"ccnumber")):
+                sleep(2)
                 return False
             else:
                 restart(driver)
