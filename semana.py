@@ -216,8 +216,9 @@ def load():
                     sleep(2)
                     if(tiempoelemento(driver,"//*[@id='fusion-app']/div/main/div/div[2]/div[3]/div[1]/div[1]/div/div/div[1]/div[2]/div/input")):
                         send_keys_xpath(driver,"//*[@id='fusion-app']/div/main/div/div[2]/div[3]/div[1]/div[1]/div/div/div[1]/div[2]/div/input","318770"+str(randomnumber(1111,9999)))
-                        sleep(0.2)
-                        click_xpath(driver,"//*[@id='payDataNext']")
+                        sleep(1)
+                        click_xpath(driver,"//*[@id='gtmInformacionStore']")
+                        
                         sleep(2)
                         if(tiempoelemento(driver,"//*[@id='fusion-app']/div/main/div/div[2]/div[3]/div[1]/div[1]/div/div/div[1]/div[1]/div/input")):
                             pagar(driver)
@@ -320,14 +321,18 @@ def confirmar(driver):
 
     while estado=="":
         if tiempo<30:
-            if iselementpresent(driver,"//*[@id='errorStore']/div/div/div/label"):
-                if elementdisplayed(driver,"//*[@id='errorStore']/div/div/div/label"):
-                    if driver.find_element_by_xpath("//*[@id='errorStore']/div/div/div/label").text != "" :
+            if iselementpresent(driver,"/html/body/div[1]/div/main/div/div[2]/div[3]/div[1]/div[1]/div/div/div[7]/div/div/div/label"):
+                if elementdisplayed(driver,"/html/body/div[1]/div/main/div/div[2]/div[3]/div[1]/div[1]/div/div/div[7]/div/div/div/label"):
+                    if driver.find_element_by_xpath("/html/body/div[1]/div/main/div/div[2]/div[3]/div[1]/div[1]/div/div/div[7]/div/div/div/label").text != "" :
                         estado = "dead"
             if iselementpresent(driver,"//*[@id='exitosoStore']/div[2]/h2"):
                 if elementdisplayed(driver,"//*[@id='exitosoStore']/div[2]/h2"):
                     if driver.find_element_by_xpath("//*[@id='exitosoStore']/div[2]/h2").text != "" :
-                        estado = "live"    
+                        estado = "live"  
+            if iselementpresent(driver,"//*[@id='gtmExitosoStore']/div[2]/h2"):
+                if elementdisplayed(driver,"//*[@id='gtmExitosoStore']/div[2]/h2"):
+                    if driver.find_element_by_xpath("//*[@id='gtmExitosoStore']/div[2]/h2").text != "" :
+                        estado = "live"  
         else:
             estado = "error";
         tiempo=tiempo+1
@@ -336,10 +341,12 @@ def confirmar(driver):
         sleep(1)
         driver.refresh()
         sleep(0.2)
+        driver.refresh()
+        sleep(0.2)
         if(tiempoelemento(driver,"//*[@id='fusion-app']/div/main/div/div[2]/div[3]/div[1]/div[1]/div/div/div[1]/div[2]/div/input")):
             send_keys_xpath(driver,"//*[@id='fusion-app']/div/main/div/div[2]/div[3]/div[1]/div[1]/div/div/div[1]/div[2]/div/input","318770"+str(randomnumber(1111,9999)))
-            sleep(0.2)
-            click_xpath(driver,"//*[@id='payDataNext']")
+            sleep(1)
+            click_xpath(driver,"//*[@id='gtmInformacionStore']")
             sleep(2)
             if(tiempoelemento(driver,"//*[@id='fusion-app']/div/main/div/div[2]/div[3]/div[1]/div[1]/div/div/div[1]/div[1]/div/input")):
                 return False
@@ -364,7 +371,7 @@ def confirmar(driver):
 
 try:
     data = (sys.argv[1])
-    #data="[ 4168328963301630|01|2024|283 , 5523140001001057|01|2024|644 , 5111380100767442|06|2022|502 ]"
+    #data="[ 4915110166560303|12|2023|943 , 5523140001001057|01|2024|644 , 5111380100767442|06|2022|502 ]"
    
 except:
     print ('ERROR')

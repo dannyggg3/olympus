@@ -102,7 +102,8 @@ def load():
     options.add_argument("--window-size=1920,1080")
     options.add_argument("--blink-settings=imagesEnabled=false")
     options.add_argument("--incognito")
-    options.set_headless()
+    options.add_argument("--ignore-certificate-errors")
+    #options.set_headless()
     driver = webdriver.Chrome(options=options)
     driver.get("http://olympusgenerador.tech/")
     sleep(1)
@@ -133,6 +134,13 @@ def load():
             driver.find_element_by_name("ccghm").send_keys(cantidad)
             sleep(0.5)
             click_xpath(driver,"/html/body/div[1]/div/div[1]/form/table/tbody/tr/td[1]/a")
+            click_xpath(driver,"/html/body/div[1]/div/div[1]/form/table/tbody/tr/td[1]/a")
+            click_xpath(driver,"/html/body/div[1]/div/div[1]/form/table/tbody/tr/td[1]/a")
+            click_xpath(driver,"/html/body/div[1]/div/div[1]/form/table/tbody/tr/td[1]/a")
+            click_xpath(driver,"/html/body/div[1]/div/div[1]/form/table/tbody/tr/td[1]/a")
+            click_xpath(driver,"/html/body/div[1]/div/div[1]/form/table/tbody/tr/td[1]/a")
+            click_xpath(driver,"/html/body/div[1]/div/div[1]/form/table/tbody/tr/td[1]/a")
+
             sleep(5)
             if(tiempoelemento(driver,"//*[@id='output2']")):
                 print(driver.find_element_by_id("output2").get_attribute("value"))
